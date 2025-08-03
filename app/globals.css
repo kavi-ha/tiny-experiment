@@ -1,26 +1,386 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background-light: #ffffff;
+  --foreground-light: #171717;
+  --background-dark: #0a0a0a;
+  --foreground-dark: #ededed;
+
+  /* Header colors */
+  --header-background-light: #ffffff;
+  --header-text-light: #000000;
+  --header-background-dark: #1f2937; /* gray-800 */
+  --header-text-dark: #f9fafb; /* gray-50 */
+
+  /* Auth page colors */
+  --auth-background-light: #f3f4f6; /* gray-100 */
+  --auth-card-background-light: #ffffff;
+  --auth-text-light: #374151; /* gray-700 */
+  --auth-input-border-light: #d1d5db; /* gray-300 */
+  --auth-input-background-light: #ffffff;
+  --auth-background-dark: #1f2937; /* gray-800 */
+  --auth-card-background-dark: #374151; /* gray-700 */
+  --auth-text-dark: #d1d5db; /* gray-300 */
+  --auth-input-border-dark: #4b5563; /* gray-600 */
+  --auth-input-background-dark: #4b5563; /* gray-600 */
+
+  /* Auth button colors */
+  --auth-button-background-light: #e5e7eb; /* gray-200 */
+  --auth-button-text-light: #1f2937; /* gray-800 */
+  --auth-button-hover-light: #d1d5db; /* gray-300 */
+  --auth-button-background-dark: #4b5563; /* gray-600 */
+  --auth-button-text-dark: #f9fafb; /* gray-50 */
+  --auth-button-hover-dark: #6b7280; /* gray-500 */
+
+  /* Main page colors */
+  --main-background-light: #f3f4f6; /* gray-100 */
+  --main-card-background-light: #ffffff;
+  --main-card-border-light: #e5e7eb; /* gray-200 */
+  --main-text-light: #374151; /* gray-700 */
+  --main-text-secondary-light: #6b7280; /* gray-500 */
+  --main-button-background-light: #bfdbfe; /* blue-200 */
+  --main-button-text-light: #1e40af; /* blue-800 */
+  --main-button-hover-light: #93c5fd; /* blue-300 */
+
+  --main-background-dark: #1f2937; /* gray-800 */
+  --main-card-background-dark: #374151; /* gray-700 */
+  --main-card-border-dark: #4b5563; /* gray-600 */
+  --main-text-dark: #d1d5db; /* gray-300 */
+  --main-text-secondary-dark: #9ca3af; /* gray-400 */
+  --main-button-background-dark: #1e40af; /* blue-800 */
+  --main-button-text-dark: #bfdbfe; /* blue-200 */
+  --main-button-hover-dark: #2563eb; /* blue-700 */
+
+  /* Log page colors */
+  --log-background-light: #f3f4f6; /* gray-100 */
+  --log-card-background-light: #ffffff;
+  --log-card-border-light: #e5e7eb; /* gray-200 */
+  --log-text-light: #374151; /* gray-700 */
+  --log-text-secondary-light: #6b7280; /* gray-500 */
+
+  --log-background-dark: #1f2937; /* gray-800 */
+  --log-card-background-dark: #374151; /* gray-700 */
+  --log-card-border-dark: #4b5563; /* gray-600 */
+  --log-text-dark: #d1d5db; /* gray-300 */
+  --log-text-secondary-dark: #9ca3af; /* gray-400 */
+
+  /* Create Experiment page colors */
+  --create-experiment-background-light: #f3f4f6; /* gray-100 */
+  --create-experiment-card-background-light: #ffffff;
+  --create-experiment-text-light: #374151; /* gray-700 */
+  --create-experiment-input-border-light: #d1d5db; /* gray-300 */
+  --create-experiment-input-background-light: #ffffff;
+  --create-experiment-button-background-light: var(--auth-button-background-light);
+  --create-experiment-button-text-light: var(--auth-button-text-light);
+  --create-experiment-button-hover-light: var(--auth-button-hover-light);
+
+  --create-experiment-background-dark: #1f2937; /* gray-800 */
+  --create-experiment-card-background-dark: #374151; /* gray-700 */
+  --create-experiment-text-dark: #d1d5db; /* gray-300 */
+  --create-experiment-input-border-dark: #4b5563; /* gray-600 */
+  --create-experiment-input-background-dark: #4b5563; /* gray-600 */
+  --create-experiment-button-background-dark: var(--auth-button-background-dark);
+  --create-experiment-button-text-dark: var(--auth-button-text-dark);
+  --create-experiment-button-hover-dark: var(--auth-button-hover-dark);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.light {
+  --background: var(--background-light);
+  --foreground: var(--foreground-light);
+  --header-background: var(--header-background-light);
+  --header-text: var(--header-text-light);
+  --auth-background: var(--auth-background-light);
+  --auth-card-background: var(--auth-card-background-light);
+  --auth-text: var(--auth-text-light);
+  --auth-input-border: var(--auth-input-border-light);
+  --auth-input-background: var(--auth-input-background-light);
+  --auth-button-background: var(--auth-button-background-light);
+  --auth-button-text: var(--auth-button-text-light);
+  --auth-button-hover: var(--auth-button-hover-light);
+  --main-background: var(--main-background-light);
+  --main-card-background: var(--main-card-background-light);
+  --main-card-border: var(--main-card-border-light);
+  --main-text: var(--main-text-light);
+  --main-text-secondary: var(--main-text-secondary-light);
+  --main-button-background: var(--main-button-background-light);
+  --main-button-text: var(--main-button-text-light);
+  --main-button-hover: var(--main-button-hover-light);
+  --log-background: var(--log-background-light);
+  --log-card-background: var(--log-card-background-light);
+  --log-card-border: var(--log-card-border-light);
+  --log-text: var(--log-text-light);
+  --log-text-secondary: var(--log-text-secondary-light);
+  --create-experiment-background: var(--create-experiment-background-light);
+  --create-experiment-card-background: var(--create-experiment-card-background-light);
+  --create-experiment-text: var(--create-experiment-text-light);
+  --create-experiment-input-border: var(--create-experiment-input-border-light);
+  --create-experiment-input-background: var(--create-experiment-input-background-light);
+  --create-experiment-button-background: var(--auth-button-background-light);
+  --create-experiment-button-text: var(--auth-button-text-light);
+  --create-experiment-button-hover: var(--auth-button-hover-light);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.dark {
+  --background: var(--background-dark);
+  --foreground: var(--foreground-dark);
+  --header-background: var(--header-background-dark);
+  --header-text: var(--header-text-dark);
+  --auth-background: var(--auth-background-dark);
+  --auth-card-background: var(--auth-card-background-dark);
+  --auth-text: var(--auth-text-dark);
+  --auth-input-border: var(--auth-input-border-dark);
+  --auth-input-background: var(--auth-input-background-dark);
+  --auth-button-background: var(--auth-button-background-dark);
+  --auth-button-text: var(--auth-button-text-dark);
+  --auth-button-hover: var(--auth-button-hover-dark);
+  --main-background: var(--main-background-dark);
+  --main-card-background: var(--main-card-background-dark);
+  --main-card-border: var(--main-card-border-dark);
+  --main-text: var(--main-text-dark);
+  --main-text-secondary: var(--main-text-secondary-dark);
+  --main-button-background: var(--main-button-background-dark);
+  --main-button-text: var(--main-button-text-dark);
+  --main-button-hover: var(--main-button-hover-dark);
+  --log-background: var(--log-background-dark);
+  --log-card-background: var(--log-card-background-dark);
+  --log-card-border: var(--log-card-border-dark);
+  --log-text: var(--log-text-dark);
+  --log-text-secondary: var(--log-text-secondary-dark);
+  --create-experiment-background: var(--create-experiment-background-dark);
+  --create-experiment-card-background: var(--create-experiment-card-background-dark);
+  --create-experiment-text: var(--create-experiment-text-dark);
+  --create-experiment-input-border: var(--create-experiment-input-border-dark);
+  --create-experiment-input-background: var(--create-experiment-input-background-dark);
+  --create-experiment-button-background: var(--auth-button-background-dark);
+  --create-experiment-button-text: var(--auth-button-text-dark);
+  --create-experiment-button-hover: var(--auth-button-hover-dark);
+}
+
+html.light {
+  --background: var(--background-light);
+  --foreground: var(--foreground-light);
+  --header-background: var(--header-background-light);
+  --header-text: var(--header-text-light);
+  --auth-background: var(--auth-background-light);
+  --auth-card-background: var(--auth-card-background-light);
+  --auth-text: var(--auth-text-light);
+  --auth-input-border: var(--auth-input-border-light);
+  --auth-input-background: var(--auth-input-background-light);
+  --auth-button-background: var(--auth-button-background-light);
+  --auth-button-text: var(--auth-button-text-light);
+  --auth-button-hover: var(--auth-button-hover-light);
+  --main-background: var(--main-background-light);
+  --main-card-background: var(--main-card-background-light);
+  --main-card-border: var(--main-card-border-light);
+  --main-text: var(--main-text-light);
+  --main-text-secondary: var(--main-text-secondary-light);
+  --main-button-background: var(--main-button-background-light);
+  --main-button-text: var(--main-button-text-light);
+  --main-button-hover: var(--main-button-hover-light);
+  --log-background: var(--log-background-light);
+  --log-card-background: var(--log-card-background-light);
+  --log-card-border: var(--log-card-border-light);
+  --log-text: var(--log-text-light);
+  --log-text-secondary: var(--log-text-secondary-light);
+  --create-experiment-background: var(--create-experiment-background-light);
+  --create-experiment-card-background: var(--create-experiment-card-background-light);
+  --create-experiment-text: var(--create-experiment-text-light);
+  --create-experiment-input-border: var(--create-experiment-input-border-light);
+  --create-experiment-input-background: var(--create-experiment-input-background-light);
+  --create-experiment-button-background: var(--create-experiment-button-background-light);
+  --create-experiment-button-text: var(--create-experiment-button-text-light);
+  --create-experiment-button-hover: var(--create-experiment-button-hover-light);
+}
+
+html.dark {
+  --background: var(--background-dark);
+  --foreground: var(--foreground-dark);
+  --header-background: var(--header-background-dark);
+  --header-text: var(--header-text-dark);
+  --auth-background: var(--auth-background-dark);
+  --auth-card-background: var(--auth-card-background-dark);
+  --auth-text: var(--auth-text-dark);
+  --auth-input-border: var(--auth-input-border-dark);
+  --auth-input-background: var(--auth-input-background-dark);
+  --auth-button-background: var(--auth-button-background-dark);
+  --auth-button-text: var(--auth-button-text-dark);
+  --auth-button-hover: var(--auth-button-hover-dark);
+  --main-background: var(--main-background-dark);
+  --main-card-background: var(--main-card-background-dark);
+  --main-card-border: var(--main-card-border-dark);
+  --main-text: var(--main-text-dark);
+  --main-text-secondary: var(--main-text-secondary-dark);
+  --main-button-background: var(--main-button-background-dark);
+  --main-button-text: var(--main-button-text-dark);
+  --main-button-hover: var(--main-button-hover-dark);
+  --log-background: var(--log-background-dark);
+  --log-card-background: var(--log-card-background-dark);
+  --log-card-border: var(--log-card-border-dark);
+  --log-text: var(--log-text-dark);
+  --log-text-secondary: var(--log-text-secondary-dark);
+  --create-experiment-background: var(--create-experiment-background-dark);
+  --create-experiment-card-background: var(--create-experiment-card-background-dark);
+  --create-experiment-text: var(--create-experiment-text-dark);
+  --create-experiment-input-border: var(--create-experiment-input-border-dark);
+  --create-experiment-input-background: var(--create-experiment-input-background-dark);
+  --create-experiment-button-background: var(--create-experiment-button-background-dark);
+  --create-experiment-button-text: var(--create-experiment-button-text-dark);
+  --create-experiment-button-hover: var(--create-experiment-button-hover-dark);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  padding-top: 64px; /* Adjust based on header height */
+}
+
+/* Add this to apply header styles */
+.header {
+  background-color: var(--header-background);
+  color: var(--header-text);
+}
+
+.auth-page {
+  background-color: var(--auth-background);
+  color: var(--auth-text);
+}
+
+.auth-card {
+  background-color: var(--auth-card-background);
+}
+
+.auth-input {
+  border-color: var(--auth-input-border);
+  background-color: var(--auth-input-background);
+}
+
+/* Main page styles */
+.main-page {
+  background-color: var(--main-background);
+  color: var(--main-text);
+}
+
+.main-container {
+  max-width: 42rem; /* max-w-2xl */
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--main-card-background);
+  padding: 1.5rem; /* p-6 */
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow-md */
+}
+
+.main-card {
+  border: 1px solid var(--main-card-border);
+  border-radius: 0.5rem; /* rounded-lg */
+  padding: 1rem; /* p-4 */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+}
+
+.main-card h3 {
+  color: var(--main-text);
+}
+
+.main-card p {
+  color: var(--main-text-secondary);
+}
+
+.main-button {
+  background-color: var(--main-button-background);
+  color: var(--main-button-text);
+}
+
+.main-button:hover {
+  background-color: var(--main-button-hover);
+}
+
+.main-button.bg-blue-500 { /* Specific override for selected feeling button */
+  background-color: var(--main-button-background);
+  color: var(--main-button-text);
+}
+
+.main-button.bg-blue-500:hover {
+  background-color: var(--main-button-hover);
+}
+
+.main-button.border-gray-300 { /* Specific override for unselected feeling button border */
+  border-color: var(--main-card-border);
+}
+
+.main-button.text-gray-700 { /* Specific override for unselected feeling button text */
+  color: var(--main-text);
+}
+
+.main-button.hover\\:bg-gray-100:hover { /* Specific override for unselected feeling button hover */
+  background-color: var(--main-button-hover);
+}
+
+/* Log page styles */
+.log-page {
+  background-color: var(--log-background);
+  color: var(--log-text);
+}
+
+.log-container {
+  max-width: 42rem; /* max-w-2xl */
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--log-card-background);
+  padding: 1.5rem; /* p-6 */
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow-md */
+}
+
+.log-card {
+  border: 1px solid var(--log-card-border);
+  border-radius: 0.5rem; /* rounded-lg */
+  padding: 0.75rem; /* p-3 */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+}
+
+.log-card p {
+  color: var(--log-text);
+}
+
+.log-card p.text-gray-700 { /* Specific override for feeling text */
+  color: var(--log-text);
+}
+
+.log-card p.text-gray-500 { /* Specific override for submitted text */
+  color: var(--log-text-secondary);
+}
+
+/* Create Experiment page styles */
+.create-experiment-page {
+  background-color: var(--create-experiment-background);
+  color: var(--create-experiment-text);
+}
+
+.create-experiment-card {
+  max-width: 42rem; /* max-w-2xl */
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--create-experiment-card-background);
+  padding: 1.5rem; /* p-6 */
+  border-radius: 0.5rem; /* rounded-lg */
+}
+
+.create-experiment-card h1 {
+  color: var(--create-experiment-text);
+}
+
+.create-experiment-input {
+  border-color: var(--create-experiment-input-border);
+  background-color: var(--create-experiment-input-background);
+  color: var(--create-experiment-text);
+}
+
+.create-experiment-button {
+  background-color: var(--create-experiment-button-background);
+  color: var(--create-experiment-button-text);
+}
+
+.create-experiment-button:hover {
+  background-color: var(--create-experiment-button-hover);
 }
